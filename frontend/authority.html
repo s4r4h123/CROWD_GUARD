@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Authority Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>Authority Dashboard</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Live Crowd Status</h3>
+        <div id="sensorList"></div>
+    </div>
+
+    <div class="card">
+        <h3>Alerts</h3>
+        <div id="alertList"></div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+    loadSensors();
+    loadAlerts();
+</script>
+
+</body>
+</html>

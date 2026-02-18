@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Public View</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>Live Crowd Status</header>
+
+<div class="container">
+    <div id="sensorList"></div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    loadSensors();
+    setInterval(loadSensors, 10000);
+</script>
+
+</body>
+</html>

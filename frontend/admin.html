@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crowd Guard - Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Crowd Guard</h2>
+        <ul>
+            <li onclick="showSection('dashboard')">Dashboard</li>
+            <li onclick="showSection('crowd')">Crowd View</li>
+            <li onclick="showSection('sensor')">Sensor Management</li>
+            <li onclick="showSection('alerts')">Alerts</li>
+            <li onclick="showSection('reports')">Reports</li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <div class="header">
+            <div>Role: <b>Admin</b></div>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="section">
+            <h2>Dashboard</h2>
+
+            <div class="card-row">
+                <div class="card">
+                    <h3 id="totalNodes">0</h3>
+                    <p>Total Sensor Nodes</p>
+                </div>
+                <div class="card">
+                    <h3 id="activeNodes">0</h3>
+                    <p>Active Nodes</p>
+                </div>
+                <div class="card">
+                    <h3>Online</h3>
+                    <p>RFID Reader Status</p>
+                </div>
+                <div class="card">
+                    <h3>Connected</h3>
+                    <p>MQTT Broker Status</p>
+                </div>
+            </div>
+
+            <h3>Node Connectivity</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Node ID</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="nodeTable"></tbody>
+            </table>
+        </div>
+
+        <!-- CROWD VIEW -->
+        <div id="crowd" class="section hidden">
+            <h2>Crowd View</h2>
+            <div id="crowdCards" class="card-row"></div>
+        </div>
+
+        <!-- SENSOR MANAGEMENT -->
+        <div id="sensor" class="section hidden">
+            <h2>Sensor Management</h2>
+
+            <input type="text" id="sensorName" placeholder="Sensor Name">
+            <input type="text" id="sensorLocation" placeholder="Location">
+            <input type="number" id="sensorThreshold" placeholder="Threshold">
+            <button onclick="addSensor()">Add Sensor</button>
+
+            <h3>Existing Sensors</h3>
+            <div id="sensorList"></div>
+        </div>
+
+        <!-- ALERTS -->
+        <div id="alerts" class="section hidden">
+            <h2>Alerts</h2>
+            <p>Real-time and historical alert notifications</p>
+            <div id="alertList"></div>
+        </div>
+
+        <!-- REPORTS -->
+        <div id="reports" class="section hidden">
+            <h2>Reports</h2>
+
+            <button onclick="loadCrowdReport()">Crowd Data Report</button>
+            <button onclick="loadAlertReport()">Alert Report</button>
+
+            <div id="reportData"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+    loadDashboard();
+</script>
+
+</body>
+</html>
